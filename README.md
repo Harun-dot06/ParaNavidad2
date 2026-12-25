@@ -1,6 +1,6 @@
 # ParaNavidad2
 
-Carta interactiva para PC y móvil hecha con HTML, CSS y JavaScript. Haz clic o toca el sobre para abrirlo: responde al pasar el ratón y al presionarlo, una onda confirma la apertura, el corazón se dispersa y una rosa dibujada con caracteres se abre desde el centro mientras caen pétalos y nieva. Al abrirla suenan unas campanillas y, al final, aparece «Feliz Navidad». Si el sistema pide reducir el movimiento, se omiten la nieve, el paralaje, los pétalos y la estrella fugaz. Cuando termina, toca la rosa para que estalle en corazones, o toca fuera de ella para cerrar la carta y volver a verla desde el sobre.
+Toca el corazón para abrir el sobre. Entre la nieve y las campanillas aparece una hoja con un mensaje de Navidad. La carta queda abierta para que puedas leerla a tu ritmo. Toca el papel para lanzar corazones o el fondo para volver al sobre.
 
 ![Sobre cerrado sobre un fondo de estrellas](media/sobre.png)
 
@@ -22,17 +22,13 @@ En Dokploy, en una aplicación de tipo **Compose**, elige el repositorio y la ra
 
 ## Personalizarla
 
-Todo el código de la carta está en [index.html](index.html). Cambia «Para ti» en la siguiente línea y conserva las comillas.
+Abre [index.html](index.html) en un editor y busca `id="msg"`. Cambia el saludo en `title`, los párrafos en `body` y la despedida en `end`. Conserva las comillas y el objeto JSON en una sola línea. Usa dos o tres párrafos breves para que la letra se lea bien en móvil. El texto del repositorio es público.
 
-```html
-<script id="msg" type="application/json">"Para ti"</script>
-```
-
-La función `rose()` define los pétalos. La función `draw(t, u)` dibuja el fondo, el sobre, el corazón, la rosa y la dedicatoria. Los tiempos se expresan en segundos desde la carga y desde el clic, respectivamente. La sección de interacción ajusta el lienzo a la ventana y comprueba si el clic cae dentro del sobre.
+La función `paper(u)` dibuja la hoja y ajusta el tamaño de letra al espacio disponible. La función `draw(t, u)` anima el sobre y el fondo.
 
 ## Vídeo y capturas
 
-[Vídeo MP4](media/ParaNavidad2.mp4) · [Apertura](media/apertura.png) · [Rosa](media/rosa.png)
+[Vídeo MP4](media/ParaNavidad2.mp4) · [Apertura](media/apertura.png) · [Carta](media/carta.png)
 
 El vídeo horizontal dura 17 segundos a 30 fotogramas por segundo en 1920 × 1080, sin audio. El clic se simula en el segundo 4.
 
@@ -47,7 +43,7 @@ npm run render
 ```
 
 - [card.cjs](tools/card.cjs) carga el código de la carta con un reloj simulado y dibuja con @napi-rs/canvas.
-- [test.cjs](tools/test.cjs) verifica la interacción y la ausencia de controles en tres resoluciones.
+- [test.cjs](tools/test.cjs) verifica la interacción y la ausencia de controles en cuatro resoluciones.
 - [render.cjs](tools/render.cjs) regenera el MP4 y las tres capturas en `media/`, reemplazando los archivos anteriores.
 
 Las fuentes van incrustadas en `index.html`, recortadas a los caracteres que usa la carta, para que se vea igual en cualquier dispositivo y en el render: JetBrains Mono para el dibujo, Cormorant Garamond Italic para la dedicatoria y Noto Sans Symbols 2 para ♥, ♡ y ❄. Las tres tienen licencia SIL OFL. Una dedicatoria con caracteres fuera del alfabeto latino se dibuja con una fuente serif del sistema.

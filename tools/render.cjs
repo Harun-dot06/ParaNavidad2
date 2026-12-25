@@ -11,8 +11,8 @@ async function* frames() {
   for (let i = 0; i < 510; i++) {
     card.frame(i / 30)
     if (i === 120) card.click()
-    if ([90, 180, 450].includes(i)) {
-      const name = {90: 'sobre', 180: 'apertura', 450: 'rosa'}[i]
+    if ([90, 214, 450].includes(i)) {
+      const name = {90: 'sobre', 214: 'apertura', 450: 'carta'}[i]
       fs.writeFileSync(path.join(dir, name + '.png'), card.canvas.toBuffer('image/png'))
     }
     yield Buffer.from(card.canvas.data())
