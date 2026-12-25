@@ -10,9 +10,9 @@ async function* frames() {
   const card = createCard(1920, 1080)
   for (let i = 0; i < 510; i++) {
     card.frame(i / 30)
-    if (i === 120) card.click()
-    if ([90, 214, 450].includes(i)) {
-      const name = {90: 'sobre', 214: 'apertura', 450: 'carta'}[i]
+    if (i === 90 || (i >= 216 && (i - 216) % 60 === 0 && card.count() < card.total)) card.click()
+    if ([82, 190, 495].includes(i)) {
+      const name = {82: 'sobre', 190: 'apertura', 495: 'carta'}[i]
       fs.writeFileSync(path.join(dir, name + '.png'), card.canvas.toBuffer('image/png'))
     }
     yield Buffer.from(card.canvas.data())

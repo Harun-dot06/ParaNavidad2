@@ -23,10 +23,10 @@ function createCard(width, height) {
     window: { addEventListener() {} }, performance: { now: () => time },
     requestAnimationFrame: callback => { next = callback }
   }
-  const run = new Function(...Object.keys(context), source + '\nreturn () => opened')
-  const openedAt = run(...Object.values(context))
+  const run = new Function(...Object.keys(context), source + '\nreturn [() => opened, () => steps.length, fragments.length]')
+  const [openedAt, count, total] = run(...Object.values(context))
   return {
-    canvas, openedAt,
+    canvas, openedAt, count, total,
     frame(seconds) { time = seconds * 1000; next(time) },
     click(offsetX = width / 2, offsetY = height / 2) {
       canvas.onclick({ offsetX, offsetY })

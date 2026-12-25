@@ -14,10 +14,15 @@ for (const [width, height] of [[390,844],[1366,768], [1920,1080], [2560,1080]]) 
   assert.equal(card.openedAt(), 3000)
   console.log(width, height, 'OK')
 }
-// La hoja responde al toque y, fuera de ella, la carta vuelve al sobre
 const card = createCard(1920, 1080)
-card.frame(1); card.click(); card.frame(12)
-card.click(); assert.equal(card.openedAt(), 1000)
-card.click(30, 30); card.frame(12.5)
+card.frame(3); card.click(); card.frame(40)
+assert.equal(card.count(), 1)
+for (let i=2; i<=card.total; i++) {
+  card.click(10,10)
+  card.frame(40+3*i)
+  assert.equal(card.count(),i)
+}
+card.click(); card.frame(41+3*card.total)
 assert.equal(card.openedAt(), null)
-console.log('carta y reinicio OK')
+assert.equal(card.count(),0)
+console.log('Un fragmento por clic y reinicio OK')

@@ -1,6 +1,6 @@
 # ParaNavidad2
 
-Toca el corazón para abrir el sobre. Entre la nieve y las campanillas aparece una hoja con un mensaje de Navidad. La carta queda abierta para que puedas leerla a tu ritmo. Toca el papel para lanzar corazones o el fondo para volver al sobre.
+Abre el sobre con un clic o un toque. Los símbolos se ordenan hasta formar las primeras líneas. Cuando aparezca el cursor, toca cualquier parte de la pantalla para revelar el siguiente fragmento. El texto anterior permanece visible. Después del saludo final, otro toque vuelve al sobre.
 
 ![Sobre cerrado sobre un fondo de estrellas](media/sobre.png)
 
@@ -22,15 +22,15 @@ En Dokploy, en una aplicación de tipo **Compose**, elige el repositorio y la ra
 
 ## Personalizarla
 
-Abre [index.html](index.html) en un editor y busca `id="msg"`. Cambia el saludo en `title`, los párrafos en `body` y la despedida en `end`. Conserva las comillas y el objeto JSON en una sola línea. Usa dos o tres párrafos breves para que la letra se lea bien en móvil. El texto del repositorio es público.
+Abre [index.html](index.html) en un editor y busca `id="msg"`. Cambia el saludo en `title`, los fragmentos en `body` y la despedida en `end`. Conserva las comillas y el objeto JSON en una sola línea. Cada elemento de la lista aparece con un clic. Usa fragmentos breves para que se lean bien en móvil. El texto del repositorio es público.
 
-La función `paper(u)` dibuja la hoja y ajusta el tamaño de letra al espacio disponible. La función `draw(t, u)` anima el sobre y el fondo.
+La función `decode()` convierte símbolos en letras. `codeLetter()` distribuye y numera las líneas visibles. La función `draw(t, u)` anima el sobre y el fondo.
 
 ## Vídeo y capturas
 
 [Vídeo MP4](media/ParaNavidad2.mp4) · [Apertura](media/apertura.png) · [Carta](media/carta.png)
 
-El vídeo horizontal dura 17 segundos a 30 fotogramas por segundo en 1920 × 1080, sin audio. El clic se simula en el segundo 4.
+El vídeo horizontal dura 17 segundos a 30 fotogramas por segundo en 1920 × 1080, sin audio. La grabación simula la apertura en el segundo 3 y los clics siguientes a partir del segundo 7,2.
 
 ## Probar y exportar
 
