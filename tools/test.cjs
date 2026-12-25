@@ -26,3 +26,28 @@ card.click(); card.frame(41+3*card.total)
 assert.equal(card.openedAt(), null)
 assert.equal(card.count(),0)
 console.log('Un fragmento por clic y reinicio OK')
+
+// Comprueba cada fragmento ya formado, incluso si los anteriores salen de pantalla.
+const message = JSON.parse(html.match(/<script id="msg"[^>]*>(.*?)<\/script>/)[1])
+const compact = s => s.replace(/[\s\uFE0F]/gu, '')
+for (const [width,height] of [[390,844],[1920,1080]]) {
+  const reader = createCard(width,height)
+  const ctx = reader.canvas.getContext('2d')
+  const paint = ctx.fillText.bind(ctx)
+  let text = ''
+  ctx.fillText = (char,x,y,...rest) => {
+    if (ctx.font.includes('36px') && ctx.textAlign === 'left') {
+      assert.ok(x>=0 && x<=720 && y>=90 && y<=1080, 'Texto fuera del lienzo')
+      text += char
+    }
+    paint(char,x,y,...rest)
+  }
+  reader.frame(3)
+  for (const [index,part] of [...message.body,message.end].entries()) {
+    reader.click()
+    text = ''
+    reader.frame(8 + 3*index)
+    assert.ok(compact(text).endsWith(compact(part)), 'Falta texto en el fragmento '+(index+1))
+  }
+  console.log(width, reader.total, 'fragmentos completos')
+}

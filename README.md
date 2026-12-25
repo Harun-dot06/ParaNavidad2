@@ -1,6 +1,6 @@
 # ParaNavidad2
 
-Abre el sobre con un clic o un toque. Los símbolos se ordenan hasta formar las primeras líneas. Cuando aparezca el cursor, toca cualquier parte de la pantalla para revelar el siguiente fragmento. El texto anterior permanece visible. Después del saludo final, otro toque vuelve al sobre.
+Abre el sobre con un clic o un toque. Los símbolos se ordenan hasta formar las primeras líneas. Cuando aparezca el cursor, toca cualquier parte de la pantalla para revelar el siguiente fragmento. Las líneas anteriores se desplazan cuando hace falta espacio. Después del saludo final, otro toque vuelve al sobre.
 
 ![Sobre cerrado sobre un fondo de estrellas](media/sobre.png)
 
@@ -22,7 +22,7 @@ En Dokploy, en una aplicación de tipo **Compose**, elige el repositorio y la ra
 
 ## Personalizarla
 
-Abre [index.html](index.html) en un editor y busca `id="msg"`. Cambia el saludo en `title`, los fragmentos en `body` y la despedida en `end`. Conserva las comillas y el objeto JSON en una sola línea. Cada elemento de la lista aparece con un clic. Usa fragmentos breves para que se lean bien en móvil. El texto del repositorio es público.
+Abre [index.html](index.html) en un editor y busca `id="msg"`. Cambia el saludo en `title`, los fragmentos en `body` y la despedida en `end`. Conserva las comillas y el objeto JSON en una sola línea. Cada elemento de la lista aparece con un clic. Las líneas más antiguas se desplazan para mantener el tamaño de la letra. Usa fragmentos breves para que se lean bien en móvil. El texto del repositorio es público.
 
 La función `decode()` convierte símbolos en letras. `codeLetter()` distribuye y numera las líneas visibles. La función `draw(t, u)` anima el sobre y el fondo.
 
@@ -30,7 +30,7 @@ La función `decode()` convierte símbolos en letras. `codeLetter()` distribuye 
 
 [Vídeo MP4](media/ParaNavidad2.mp4) · [Apertura](media/apertura.png) · [Carta](media/carta.png)
 
-El vídeo horizontal dura 17 segundos a 30 fotogramas por segundo en 1920 × 1080, sin audio. La grabación simula la apertura en el segundo 3 y los clics siguientes a partir del segundo 7,2.
+El vídeo horizontal se exporta a 24 fotogramas por segundo en 1920 × 1080, sin audio. La grabación simula la apertura en el segundo 3 y ajusta las pausas a la cantidad de palabras de cada fragmento.
 
 ## Probar y exportar
 
