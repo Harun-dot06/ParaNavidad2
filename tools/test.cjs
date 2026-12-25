@@ -1,0 +1,23 @@
+const assert = require('node:assert/strict')
+const { createCard, html } = require('./card.cjs')
+assert.doesNotMatch(html, /<button|<nav|<dialog|keydown|HAZ CLIC|TOCA EL CORAZÓN/i)
+for (const [width, height] of [[1366,768], [1920,1080], [2560,1080]]) {
+  const card = createCard(width, height)
+  card.frame(3)
+  assert.equal(card.canvas.width, width)
+  card.click(10, 10)
+  assert.equal(card.openedAt(), null)
+  card.click()
+  assert.equal(card.openedAt(), 3000)
+  card.frame(13)
+  card.click()
+  assert.equal(card.openedAt(), 3000)
+  console.log(width, height, 'OK')
+}
+// La rosa responde al toque y, fuera de ella, la carta vuelve al sobre
+const card = createCard(1920, 1080)
+card.frame(1); card.click(); card.frame(12)
+card.click(); assert.equal(card.openedAt(), 1000)
+card.click(30, 30); card.frame(12.5)
+assert.equal(card.openedAt(), null)
+console.log('rosa y reinicio OK')

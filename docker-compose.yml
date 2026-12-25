@@ -1,0 +1,7 @@
+services:
+  carta:
+    build: .
+    restart: unless-stopped
+    # Sin "ports": Dokploy enruta el dominio al puerto 80 del contenedor con su proxy
+    expose:
+      - "80"

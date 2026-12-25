@@ -1,0 +1,10 @@
+{
+  "name": "paranavidad2",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "node tools/test.cjs",
+    "render": "node tools/render.cjs"
+  },
+  "devDependencies": { "@napi-rs/canvas": "0.1.100" }
+}
